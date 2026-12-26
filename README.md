@@ -1,56 +1,67 @@
-# 3D Airway Segmentation from Chest CT using 3D Slicer
+<p align="center">
+  <img src="cover.png" alt="3D Airway Segmentation from Chest CT cover" width="100%">
+</p>
 
-An efficient workflow for extracting and visualizing a patient-specific 3D model of the human tracheobronchial tree from standard chest CT scans using semi-automatic segmentation techniques.
+<h1 align="center">3D Airway Segmentation from Chest CT</h1>
 
----
+<p align="center">
+![Language](https://img.shields.io/badge/Language-3D%20Slicer-blue)
+![GitHub stars](https://img.shields.io/github/stars/zanydruid6/3D-Airway-Segmentation-from-Chest-CT?style=social)
+![GitHub forks](https://img.shields.io/github/forks/zanydruid6/3D-Airway-Segmentation-from-Chest-CT?style=social)
+![Last commit](https://img.shields.io/github/last-commit/zanydruid6/3D-Airway-Segmentation-from-Chest-CT)
+</p>
 
-## 📌 Overview
-
-This project isolates the primary airway anatomy from surrounding lung tissues by leveraging air-density Hounsfield Unit (HU) ranges. The final output generates a surface-smoothed 3D mesh overlay combined with semi-transparent volume rendering for diagnostic visualization, surgical planning, and 3D printing applications.
-
-<img width="730" height="440" alt="image" src="https://github.com/user-attachments/assets/37cb5192-1343-4eab-8d1e-a424743152f2" />
-<img width="730" height="440" alt="image" src="https://github.com/user-attachments/assets/9a78c3aa-324f-47ef-90b9-2f5fd277f2b0" />
-<img width="730" height="440" alt="image" src="https://github.com/user-attachments/assets/1a44f03e-c8f0-47d3-8a1a-fda571d09ad8" />
-<img width="730" height="440" alt="image" src="https://github.com/user-attachments/assets/85ef394f-90e7-431a-a879-5ae9a0f02699" />
-
----
-
-## 🎯 Use Cases & Clinical Relevance
-
-* **Procedure Planning:** Maps patient-specific airways for bronchoscopy and stent placement.
-* **Diagnostics:** Detects airway narrowings (stenosis), obstructions, and structural anomalies.
-* **Education & Communication:** Enhances medical training models and patient consultations.
-* **3D Modeling & Simulation:** Exports clean surface geometry for custom 3D printing and CFD airflow simulations.
+<p align="center">
+  <strong>By Hafizur Rahman Chowdhury</strong> &middot; <a href="https://github.com/zanydruid6/3D-Airway-Segmentation-from-Chest-CT">github.com/zanydruid6/3D-Airway-Segmentation-from-Chest-CT</a>
+</p>
 
 ---
 
-## 📋 Prerequisites & Hardware Requirements
+## Overview
 
-* **Software:** [3D Slicer](https://www.slicer.org/) (v4.10 or newer)
-* **Extensions:** `SegmentEditorExtraEffects` (required for Fast Marching)
-* **Input Data:** Chest CT volume (DICOM, NRRD, or NIfTI format)
-* **Hardware:** Standard workstation or laptop with GPU acceleration for 3D volume rendering
+An efficient workflow for extracting and visualising a patient-specific 3D model of the human tracheobronchial tree from standard chest CT scans using semi-automatic segmentation in **3D Slicer**.
 
----
+The project isolates primary airway anatomy from surrounding lung tissue by leveraging air-density Hounsfield Unit (HU) ranges. The final output is a surface-smoothed 3D mesh combined with semi-transparent volume rendering for diagnostic visualisation, surgical planning, and 3D printing applications.
 
-## 🛠️ Tools Used (3D Slicer)
+## Features
 
-* **Segment Editor Module:**
-  * **Threshold:** Isolates the air intensity range (-1500 to -350 HU).
-  * **Paint:** Places initial seed points inside the trachea.
-  * **Fast Marching:** Semi-automatic region growing through connected airways.
-  * **Scissors:** Trims non-target background structures.
-  * **Smoothing:** Refines and smooths the final 3D surface mesh boundaries.
-* **Volume Rendering Module:**
-  * **CT-Air Preset:** Provides semi-transparent anatomical context around the segmented airway model.
+- **Air-density thresholding** to isolate air voxels in the range -1500 to -350 HU
+- **Seeded region growing:** Paint seed points in the trachea, then Fast Marching expands through the connected bronchial tree
+- **Clean-up and smoothing** with Scissors and Smoothing for a clean final surface mesh
+- **Anatomical context** from Volume Rendering with the CT-Air preset
+- **Export** of the final segment as STL or OBJ for 3D modelling, printing, or CFD airflow simulation
+- Use cases noted in the original project: bronchoscopy and stent planning, detecting stenosis and obstructions, medical training, and patient consultation
 
----
+## Tech Stack
 
-## 🚀 Workflow Steps
+| Area | Tools |
+|---|---|
+| Software | 3D Slicer v4.10 or newer |
+| Extension | SegmentEditorExtraEffects (required for Fast Marching) |
+| Input data | Chest CT volume (DICOM, NRRD, or NIfTI) |
+| Hardware | Standard workstation or laptop, GPU acceleration recommended for volume rendering |
+| Modules | Segment Editor (Threshold, Paint, Fast Marching, Scissors, Smoothing), Volume Rendering (CT-Air) |
 
-1. **Import Volume:** Load the chest CT dataset into 3D Slicer.
-2. **Set Threshold:** Open `Segment Editor`, select `Threshold`, and set the range to isolate air voxels (-1500 HU to -350 HU).
-3. **Seed & Region Grow:** Use `Paint` to place a seed point inside the trachea, then apply `Fast Marching` to expand through the bronchial tree.
-4. **Clean & Smooth:** Use `Scissors` to remove artifacts and apply `Smoothing` to achieve a clean 3D mesh.
-5. **3D Context Rendering:** Enable `Volume Rendering` with the `CT-Air` preset for enhanced visualization.
-6. **Export:** Export the final segment as an STL or OBJ file for 3D modeling or printing.
+## How to Run
+
+1. Load the chest CT dataset into **3D Slicer**.
+2. Open **Segment Editor**, select **Threshold**, and set the range to -1500 HU to -350 HU.
+3. Use **Paint** to place a seed point inside the trachea, then apply **Fast Marching** to grow through the bronchial tree.
+4. Use **Scissors** to remove non-target structures and **Smoothing** to refine the mesh.
+5. Enable **Volume Rendering** with the **CT-Air** preset for anatomical context.
+6. Export the segment as STL or OBJ if needed.
+
+## Repository Contents
+
+- `3D Airway Segmentation From Chest CT` - project data folder
+- `README.md` - project documentation
+
+## Author
+
+**Hafizur Rahman Chowdhury**
+Medical Physics and Biomedical Instrumentation, Tampere University
+GitHub: [@zanydruid6](https://github.com/zanydruid6)
+
+## Disclaimer
+
+This project is for educational and research purposes only. It is not a medical device and must not be used for clinical diagnosis, treatment, or patient care decisions. Always validate results with qualified professionals and appropriate clinical tools.
